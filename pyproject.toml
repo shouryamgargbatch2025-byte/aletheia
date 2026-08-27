@@ -1,0 +1,41 @@
+[project]
+name = "aletheia-factuality"
+version = "0.1.0"
+description = "Aletheia AI Hallucination Detection & Factuality Verification System"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+]
+ui = [
+    "streamlit>=1.30",
+]
+cli = [
+    "rich>=13.0",
+]
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B", "C4", "DTZ", "T20", "TCH", "SIM", "PIE", "PT", "PL", "ARG", "PTH", "ERA", "PD", "PGH", "PLW", "TRY", "NPY", "RSE", "RET", "FLY", "INP", "ASYNC", "LOG", "PERF", "BLE", "AIR", "C90"]
+ignore = []
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
